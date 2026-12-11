@@ -99,9 +99,9 @@ static void showSettings(void) {
 
 static void showFeatures(void) {
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Функции SpotCloud"
-                                                                   message:@"Изменения JamesDSP и пробы — после перезапуска Spotify."
+                                                                   message:@"Изменения пробы — после перезапуска Spotify."
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    NSDictionary *names = @{@(SCFeatureJamesDSP): @"JamesDSP", @(SCFeatureSearch): @"SoundCloud в поиске",
+    NSDictionary *names = @{@(SCFeatureSearch): @"SoundCloud в поиске",
                             @(SCFeaturePlayback): @"Воспроизведение SC", @(SCFeaturePrefetch): @"Предзагрузка очереди",
                             @(SCFeatureProbe): @"Диагностика (проба)"};
     for (SCFeature f = 0; f < SCFeatureCount; f++) {

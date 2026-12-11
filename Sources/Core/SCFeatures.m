@@ -1,8 +1,8 @@
 #import "SCFeatures.h"
 #import "SCLog.h"
 
-static NSString *const kNames[SCFeatureCount] = {@"jdsp", @"probe", @"search", @"playback", @"prefetch"};
-static const BOOL kDefaults[SCFeatureCount] = {YES, YES, YES, YES, YES};
+static NSString *const kNames[SCFeatureCount] = {@"probe", @"search", @"playback", @"prefetch"};
+static const BOOL kDefaults[SCFeatureCount] = {YES, YES, YES, YES};
 
 NSString *SCFeatureName(SCFeature feature) { return feature < SCFeatureCount ? kNames[feature] : @"?"; }
 

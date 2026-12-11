@@ -4,7 +4,6 @@
 #import "SCFeatures.h"
 #import "SCLog.h"
 
-void SCJamesDSPStart(void);
 void SCProbeStart(void);
 void SCSearchHookStart(void);
 void SCPlaybackHookStart(void);
@@ -18,8 +17,6 @@ __attribute__((constructor)) static void SCTweakInit(void) {
         if (![main.bundlePath.pathExtension isEqualToString:@"app"]) return;
         SCLog(@"tweak", @"SpotCloud %s loaded in %@ %@ (%@)", SPOTCLOUD_VERSION, main.infoDictionary[@"CFBundleExecutable"],
               main.infoDictionary[@"CFBundleShortVersionString"], main.bundleIdentifier);
-        // Before Spotify starts its audio output, so the AudioOutputUnitStart import is repointed in time.
-        SCFeatureStart(SCFeatureJamesDSP, ^{ SCJamesDSPStart(); });
         SCFeatureStart(SCFeatureProbe, ^{ SCProbeStart(); });
         SCFeatureStart(SCFeatureSearch, ^{ SCSearchHookStart(); });
         SCFeatureStart(SCFeaturePlayback, ^{ SCPlaybackHookStart(); });

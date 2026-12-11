@@ -4,7 +4,6 @@
 // crash guard: a feature that was starting when the app died three launches in a row is turned off until
 // the user turns it on again in SpotCloud's settings.
 typedef NS_ENUM(NSInteger, SCFeature) {
-    SCFeatureJamesDSP,
     SCFeatureProbe,
     SCFeatureSearch,
     SCFeaturePlayback,

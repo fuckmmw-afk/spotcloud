@@ -3,7 +3,7 @@
 #import <fcntl.h>
 #import <unistd.h>
 #import "../Core/SCLog.h"
-#import "../JDSP/SCRebind.h"
+#import "../Core/SCRebind.h"
 #import "../SoundCloud/SCClient.h"
 #import "../SoundCloud/SCFilter.h"
 #import "SCDownloader.h"

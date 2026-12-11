@@ -7,9 +7,9 @@ Tweak for Spotify 9.1.90 (iOS, sideloaded with ESign, no jailbreak).
 - **Played natively**: a tapped SC track is downloaded (HLS, remuxed to .m4a without re-encoding, album
   "SoundCloud", SC ID in the comment), dropped into Spotify's local files and played by Spotify's player.
   1 GB LRU cache, next 2–3 SC tracks in the queue prefetched.
-- **JamesDSP**: libjamesdsp (with a bass-priority output limiter) is the engine behind spotifyglass's
-  Audio effects page. `Scripts/patch_spotifyglass.py` turns spotifyglass's own engine off (one
-  instruction, checked against the exact build).
+
+No audio engine of its own (since 0.4.0): for JamesDSP install the separate "JamesDSP для Taurus"
+(chromajdsp) tweak next to it.
 
 Every feature is behind a flag (`spotcloud.feature.*`) and a crash guard. Hooks are Objective-C runtime
 swaps and an import-slot rebind only: no Substrate, no code patching at runtime.
@@ -18,7 +18,7 @@ swaps and an import-slot rebind only: no Substrate, no code patching at runtime.
 
 | Stage | What | State |
 |---|---|---|
-| 0 | Probe (classes, requests, dumps) + JamesDSP | this build |
+| 0 | Probe (classes, requests, dumps) | done |
 | 1 | SoundCloud client, filter, dedup (+ tests) | done, not hooked yet |
 | 2 | Search injection | after the probe log |
 | 3 | Download, remux, tags, local files, playback | |
@@ -27,9 +27,9 @@ swaps and an import-slot rebind only: no Substrate, no code patching at runtime.
 ## Build
 
 GitHub Actions (`.github/workflows/build.yml`) builds `SpotCloud.dylib` and runs the logic tests.
-Locally: `THEOS=~/theos make` (libjamesdsp's static library needs `xcrun` for clang/libtool/SDK).
+Locally: `THEOS=~/theos make`.
 
 ## Credits
 
-libjamesdsp by James Fung (GPL-2.0, `vendor/libjamesdsp`). Ideas from EeveeSpotify (response patching),
+Ideas from EeveeSpotify (response patching),
 NextUp (player/queue), soundcloud.ts (client_id, transcodings).

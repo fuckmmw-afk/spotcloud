@@ -24,10 +24,10 @@ jobs:
       - name: Live stream test (SoundCloud -> m4a while downloading)
         run: |
           clang -fobjc-arc -Wall -Wno-unused-function -framework Foundation -framework AudioToolbox -framework AVFoundation -framework CoreMedia \
-            -DSPOTCLOUD_VERSION='"test"' -ISources -ISources/Core -ISources/Library -ISources/SoundCloud -ISources/Media -ISources/JDSP \
+            -DSPOTCLOUD_VERSION='"test"' -ISources -ISources/Core -ISources/Library -ISources/SoundCloud -ISources/Media \
             Tests/SCStreamLiveTest.m Sources/Media/SCStream.m Sources/Media/SCDownloader.m Sources/Library/SCLibrary.m \
             Sources/SoundCloud/SCClient.m Sources/SoundCloud/SCModels.m Sources/SoundCloud/SCFilter.m Sources/SoundCloud/SCDedup.m \
-            Sources/Core/SCLog.m Sources/JDSP/SCRebind.m -o spotcloud-stream-test
+            Sources/Core/SCLog.m Sources/Core/SCRebind.m -o spotcloud-stream-test
           ./spotcloud-stream-test
 
   dylib:
@@ -48,25 +48,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/theos/toolchain"
           curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C "$RUNNER_TEMP/theos/toolchain"
 
-      - name: xcrun shim for libjamesdsp
-        run: |
-          mkdir -p "$RUNNER_TEMP/bin"
-          cat > "$RUNNER_TEMP/bin/xcrun" <<EOS
-          #!/bin/sh
-          case "\$*" in
-            *"--find clang"*) echo "$RUNNER_TEMP/theos/toolchain/linux/iphone/bin/clang" ;;
-            *"--find libtool"*) echo "$RUNNER_TEMP/theos/toolchain/linux/iphone/bin/libtool" ;;
-            *"--show-sdk-path"*) echo "$RUNNER_TEMP/theos/sdks/iPhoneOS16.5.sdk" ;;
-            *) echo "unsupported xcrun invocation: \$*" >&2; exit 1 ;;
-          esac
-          EOS
-          chmod +x "$RUNNER_TEMP/bin/xcrun"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-
       - name: Build SpotCloud.dylib
         env:
           THEOS: ${{ runner.temp }}/theos
-        run: make -j4 FINALPACKAGE=1 SPOTCLOUD_VERSION="0.3.0-${GITHUB_SHA::7}"
+        run: make -j4 FINALPACKAGE=1 SPOTCLOUD_VERSION="0.4.0-${GITHUB_SHA::7}"
 
       - name: Check the dylib
         run: |
@@ -74,7 +59,7 @@ jobs:
           "$OTOOL" -L .theos/obj/SpotCloud.dylib
           ! "$OTOOL" -L .theos/obj/SpotCloud.dylib | grep -qi substrate
           mkdir -p artifact
-          cp .theos/obj/SpotCloud.dylib Scripts/patch_spotifyglass.py artifact/
+          cp .theos/obj/SpotCloud.dylib artifact/
 
       - uses: actions/upload-artifact@v4
         with:
