@@ -1,5 +1,7 @@
 # SpotCloud
 
+> SpotCloud is also built into [Aura for Spotify](https://github.com/fuckmmw-afk/aura-spotify), with its own SoundCloud search tab. This repository is the standalone tweak.
+
 Tweak for Spotify 9.1.90 (iOS, sideloaded with ESign, no jailbreak).
 
 - **SoundCloud in search**: Spotify's search also asks SoundCloud api-v2; results are mixed into the
@@ -13,16 +15,6 @@ No audio engine of its own (since 0.4.0): for JamesDSP install the separate "Jam
 
 Every feature is behind a flag (`spotcloud.feature.*`) and a crash guard. Hooks are Objective-C runtime
 swaps and an import-slot rebind only: no Substrate, no code patching at runtime.
-
-## Status
-
-| Stage | What | State |
-|---|---|---|
-| 0 | Probe (classes, requests, dumps) | done |
-| 1 | SoundCloud client, filter, dedup (+ tests) | done, not hooked yet |
-| 2 | Search injection | after the probe log |
-| 3 | Download, remux, tags, local files, playback | |
-| 4 | Cache, prefetch, settings page | |
 
 ## Build
 
